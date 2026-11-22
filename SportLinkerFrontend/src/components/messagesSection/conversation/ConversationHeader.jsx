@@ -3,17 +3,13 @@ import { useState } from "react";
 import UserProfileLink from "../../component-items/userProfileLink/UserProfileLink";
 import useLastActive from "../../../hooks/useLastActive";
 import OnlineAvatar from "../../component-items/avatar/OnlineAvatar";
-import Button from "../../component-items/button/Button";
-import ModalBackground from "../../component-items/modal/ModalBackground";
 import ParticipantsModal from "../../participantsModal/ParticipantsModal";
-import { FiRefreshCw, FiUsers } from "react-icons/fi";
 import ConversationActions from "./conversationActions/ConversationActions";
 import "./conversation.css";
 
 const ConversationHeader = ({
   chatUser,
   images = {},
-  onRefresh,
   onDeleteHistory,
   canDeleteHistory,
   isBusy,
@@ -70,38 +66,19 @@ const ConversationHeader = ({
         </div>
       </HeaderInfo>
       <div className="conversation-btn-wrapper">
-        {chatUser.participants?.length > 0 && (
-          <Button
-            style="popupSettingsButton"
-            Icon={<FiUsers />}
-            onClick={() => setShowParticipants(true)}
-          >
-            Uczestnicy
-          </Button>
-        )}
-        {chatUser.id && (
-          <>
-            <Button
-              style="popupSettingsButton"
-              Icon={<FiRefreshCw />}
-              onClick={onRefresh}
-              disabled={isBusy}
-            >
-              Odśwież
-            </Button>
-            {canDeleteHistory && (
-              <ConversationActions
-                onDelete={onDeleteHistory}
-                disabled={isBusy}
-              />
-            )}
-          </>
+        {chatUser.id && (offerPath || canDeleteHistory) && (
+          <ConversationActions
+            onShowParticipants={offerPath ? () => setShowParticipants(true) : undefined}
+            onDelete={canDeleteHistory ? onDeleteHistory : undefined}
+            disabled={isBusy}
+          />
         )}
       </div>
-      {showParticipants && (
-        <ModalBackground closeModal={() => setShowParticipants(false)}>
-          <ParticipantsModal participants={chatUser.participants} />
-        </ModalBackground>
+      {showParticipants && offerPath && (
+        <ParticipantsModal
+          offerId={chatUser.relatedOfferId}
+          onClose={() => setShowParticipants(false)}
+        />
       )}
     </div>
   );

@@ -1,7 +1,8 @@
+import { friendChat } from "../../../utils/messaging";
 import { useState } from "react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router";
 import Navbar from "../../component-items/navbar/Navbar";
-import { FiMessageCircle, FiRefreshCw } from "react-icons/fi";
+import { FiMessageCircle } from "react-icons/fi";
 import { GoPeople } from "react-icons/go";
 import { IoSearchOutline } from "react-icons/io5";
 import Input from "../../component-items/input/Input";
@@ -14,7 +15,13 @@ const ChatSidebar = ({ messaging }) => {
   const list = location.pathname.endsWith("friends") ? "friends" : "conversations";
   const selectFriend = (friend) => {
     messaging.selectFriend(friend);
-    navigate("/messages/conversations");
+    const chat = friendChat(friend, messaging.chatPeople.conversations);
+    if (chat.id) navigate(`/messages/conversations/${chat.id}`);
+    else navigate("/messages/conversations", { state: { draftUserId: friend.userId } });
+  };
+  const selectChat = (chat) => {
+    messaging.selectChat(chat);
+    navigate(`/messages/conversations/${chat.id}`);
   };
   return (
     <div className="chat-sidebar-wrapper">
@@ -29,10 +36,9 @@ const ChatSidebar = ({ messaging }) => {
       </div>
       <div className="chat-search-wrapper">
         <Input name="chat-search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder={list === "friends" ? "Szukaj znajomych..." : "Szukaj konwersacji..."} icon={<IoSearchOutline size={20} />} width={100} />
-        <button type="button" className="chat-refresh-button" onClick={() => messaging.reloadList(list)} disabled={messaging.listStatuses[list] === "loading"} aria-label="Odśwież listę" title="Odśwież listę"><FiRefreshCw /></button>
       </div>
       <div className="chat-sidebar-list">
-        <Outlet context={{ ...messaging, selectFriend, search }} />
+        <Outlet context={{ ...messaging, selectChat, selectFriend, search }} />
       </div>
     </div>
   );

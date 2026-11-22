@@ -46,7 +46,7 @@ function App() {
       </Route>
       <Route path="messages" element={<Messages />}>
         <Route index element={<ConversationSidebar />} />
-        <Route path="conversations" element={<ConversationSidebar />} />
+        <Route path="conversations/:conversationId?" element={<ConversationSidebar />} />
         <Route path="friends" element={<FriendsSidebar />} />
       </Route>
     </Routes>

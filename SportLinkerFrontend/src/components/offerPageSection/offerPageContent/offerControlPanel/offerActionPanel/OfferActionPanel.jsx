@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import "./offerActionPanel.css";
 import Button from "../../../../component-items/button/Button";
 import { FiMessageCircle } from "react-icons/fi";
@@ -6,18 +7,16 @@ import { FiFlag } from "react-icons/fi";
 import { FiSettings } from "react-icons/fi";
 import { CgUserAdd } from "react-icons/cg";
 
-const OfferActionPanel = ({ openEditModal, openAddPeopleModal, isAuthor = false, isBusy = false }) => {
+const OfferActionPanel = ({ conversationId, openEditModal, openAddPeopleModal, isAuthor = false, isBusy = false }) => {
   return (
     <div className="offer-action-panel-container">
       <h3>Akcje</h3>
       <div className="action-btn-stag">
-        <Button
-          style="actionButton"
-          width={100}
-          Icon={<FiMessageCircle size={20} />}
-        >
-          Wyślij wiadomość
-        </Button>
+        {conversationId > 0 && (
+          <Link className="actionButton offer-chat-link" to={`/messages/conversations/${conversationId}`}>
+            <FiMessageCircle size={20} /> Wyślij wiadomość
+          </Link>
+        )}
         <Button style="actionButton" width={100} Icon={<BsShare size={20} />}>
           Udostępnij
         </Button>

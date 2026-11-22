@@ -24,6 +24,7 @@ namespace Application.Offers.GetOfferDetails
             const string sql = """
                 SELECT
                     o.Id AS OfferId,
+                    c.Id AS ConversationId,
                     o.Title,
                     o.Level,
                     o.Description,
@@ -46,6 +47,7 @@ namespace Application.Offers.GetOfferDetails
                     s.Name as SportName,
                     s.Id as SportId
                 FROM Offers o
+                LEFT JOIN Conversations c ON c.RelatedOfferId = o.Id
                 INNER JOIN Sports s
                 ON o.SportId = s.Id
                 INNER JOIN Locations l ON l.Id = o.LocationId

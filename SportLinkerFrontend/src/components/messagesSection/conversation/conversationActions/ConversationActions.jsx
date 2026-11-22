@@ -4,11 +4,11 @@ import {
   useClick, useDismiss, useFloating, useInteractions, useRole,
 } from "@floating-ui/react";
 import { HiDotsVertical } from "react-icons/hi";
-import { FiTrash2 } from "react-icons/fi";
+import { FiTrash2, FiUsers } from "react-icons/fi";
 import "../../../component-items/dropdown/dropdown.css";
 import "./conversationActions.css";
 
-const ConversationActions = ({ onDelete, disabled }) => {
+const ConversationActions = ({ onDelete, onShowParticipants, disabled }) => {
   const [isOpen, setIsOpen] = useState(false);
   const { refs, floatingStyles, context } = useFloating({
     open: isOpen,
@@ -31,12 +31,22 @@ const ConversationActions = ({ onDelete, disabled }) => {
       {isOpen && <FloatingPortal>
         <FloatingFocusManager context={context} modal={false}>
           <div className="dropdown-wrapper conversation-actions-dropdown" ref={refs.setFloating} style={floatingStyles} {...getFloatingProps()}>
-            <button type="button" role="menuitem" className="logoutDropdownOptionButton" disabled={disabled} onClick={() => {
-              setIsOpen(false);
-              onDelete();
-            }}>
-              <FiTrash2 size={18} aria-hidden="true" />Usuń konwersację
-            </button>
+            {onShowParticipants && (
+              <button type="button" role="menuitem" className="classicDropdownOptionButton" disabled={disabled} onClick={() => {
+                setIsOpen(false);
+                onShowParticipants();
+              }}>
+                <FiUsers size={18} aria-hidden="true" />Pokaż uczestników
+              </button>
+            )}
+            {onDelete && (
+              <button type="button" role="menuitem" className="logoutDropdownOptionButton" disabled={disabled} onClick={() => {
+                setIsOpen(false);
+                onDelete();
+              }}>
+                <FiTrash2 size={18} aria-hidden="true" />Usuń konwersację
+              </button>
+            )}
           </div>
         </FloatingFocusManager>
       </FloatingPortal>}

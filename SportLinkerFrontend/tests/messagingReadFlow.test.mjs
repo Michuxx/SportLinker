@@ -252,3 +252,32 @@ test("the first message hydrates an unknown conversation and enables replies wit
   assert.equal(conversationLoads, 2);
   assert.deepEqual(calls, ["friends", "conversations", "conversations", "friends", "send"]);
 });
+
+test("a conversation URL opens its accessible thread and follows URL changes", async () => {
+  const loads = [];
+  bridge.service = {
+    async getFriends() { return []; },
+    async getConversations() { return [{ id: 8, relatedOfferId: 91, type: "Group" }, { id: 9, type: "Private" }]; },
+    async getMessages(id) {
+      loads.push(id);
+      return { items: [], hasMore: false, readStates: [] };
+    },
+  };
+  const harness = bridge.harness = createHookHarness();
+  const user = { id: 2 };
+  let conversationId = "8";
+  harness.render = () => useMessaging(user, { conversationId });
+  try {
+    await harness.flush();
+    assert.equal(harness.result.activeChat.id, 8);
+    for (const [routeId, expectedId] of [["9", 9], ["8", 8], ["91", null], [undefined, null]]) {
+      conversationId = routeId;
+      harness.invalidate();
+      await harness.flush();
+      assert.equal(harness.result.activeChat?.id ?? null, expectedId);
+    }
+    assert.deepEqual(loads, [8, 9]);
+  } finally {
+    harness.dispose();
+  }
+});

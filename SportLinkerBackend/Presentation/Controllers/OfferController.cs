@@ -43,7 +43,7 @@ namespace Presentation.Controllers
                 return BadRequest(new { message = result.Error });
             }
 
-            return Ok(new { offerId = result.Value });
+            return Ok(result.Value);
         }
 
         [AllowAnonymous]

@@ -15,6 +15,7 @@ globalThis.readViewTest = bridge;
 const hooks = registerHooks({
   resolve(specifier, context, nextResolve) {
     if (context.parentURL === "mock:read-view-avatar" && specifier === "react") return nextResolve(specifier, { ...context, parentURL: import.meta.url });
+    if (context.parentURL === receiptsUrl && specifier.endsWith("/dateTime.js")) return nextResolve(specifier, context);
     if ([receiptsUrl, buttonUrl].includes(context.parentURL) && specifier.startsWith(".")) {
       return { url: specifier.endsWith(".css") ? "mock:read-view-css" : specifier.endsWith("useDateFormat") ? "mock:read-view-date" : "mock:read-view-avatar", shortCircuit: true };
     }
@@ -50,8 +51,16 @@ test("unread conversations show their count in the badge and accessible descript
 test("read receipts reuse cached photos and names with a bounded avatar row", () => {
   assert.equal(renderToStaticMarkup(React.createElement(Receipts)), "");
   const readers = Array.from({ length: 7 }, (_, i) => ({ userId: i + 1 }));
+  readers[0].lastReadAt = "2026-11-16T20:18:00";
+  const readAt = new Date("2026-11-16T20:18:00Z");
+  const expectedTime = readAt.toLocaleTimeString("pl-PL", { hour: "2-digit", minute: "2-digit" });
+  const expectedDate = readAt.toLocaleDateString("pl-PL", {
+    day: "2-digit", month: "2-digit", year: "numeric",
+  });
   const html = renderToStaticMarkup(React.createElement(Receipts, { readers, images: { 1: "/anna.webp" }, names: { 1: "Anna" } }));
   assert.match(html, /Przeczytane przez: Anna/);
+  assert.ok(html.includes(`title="Anna przeczytał o ${expectedTime}, ${expectedDate}"`));
+  assert.ok(html.includes('title="Użytkownik #2"'));
   assert.match(html, /src="\/anna.webp"/);
   assert.equal((html.match(/class="message-reader-avatar"/g) ?? []).length, 5);
   assert.match(html, /\+2/);

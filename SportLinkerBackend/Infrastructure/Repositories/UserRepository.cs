@@ -34,6 +34,14 @@ namespace Infrastructure.Repositories
             return await _dbContext.Users.AnyAsync(x => x.Email == email);
         }
 
+        public Task<string?> GetUserNameAsync(int userId, CancellationToken cancellationToken)
+        {
+            return _dbContext.Users
+                .Where(user => user.Id == userId)
+                .Select(user => user.PersonalData.Name)
+                .SingleOrDefaultAsync(cancellationToken);
+        }
+
         public async Task<User?> GetUserByIdAsync(int userId, CancellationToken cancellationToken)
         {
             return await _dbContext.Users

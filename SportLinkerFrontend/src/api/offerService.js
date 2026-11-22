@@ -102,7 +102,7 @@ export const offerService = {
    *   maxParticipants: number,
    *   mode: string
    * }} offerData
-   * @returns {Promise<{ offerId: number }>}
+   * @returns {Promise<{ offerId: number, authorName: string }>}
    */
   async createOffer(offerData) {
     const response = await apiClient.post("/Offer", offerData);

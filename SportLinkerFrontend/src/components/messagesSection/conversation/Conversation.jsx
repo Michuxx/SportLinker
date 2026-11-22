@@ -40,7 +40,6 @@ const Conversation = ({ messaging }) => {
             chatUser={activeChat}
             images={images}
             canDeleteHistory={canDeleteHistory}
-            onRefresh={refreshMessages}
             onDeleteHistory={() => setConfirmHistory(activeChat.id)}
             isBusy={
               isSending || isDeleting || thread.loading || thread.loadingOlder

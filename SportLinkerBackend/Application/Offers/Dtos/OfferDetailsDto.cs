@@ -5,6 +5,7 @@ namespace Application.Offers.Dtos
     public class OfferDetailsDto
     {
         public int OfferId { get; set; }
+        public int? ConversationId { get; set; }
         public string Title { get; set; } = default!;
         public LevelEnum Level { get; set; } = default!;
         public string Description { get; set; } = default!;

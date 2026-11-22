@@ -5,6 +5,7 @@ import "./offerPageContent.css";
 
 const OfferPageContent = ({
   offerData,
+  conversationId,
   openSlots,
   openEditModal,
   openAddPeopleModal,
@@ -24,6 +25,7 @@ const OfferPageContent = ({
           isBusy={isBusy}
         />
         <OfferControlPanel
+          conversationId={conversationId}
           creationDate={offerData.creationDate}
           status={offerData.availability}
           openSlots={openSlots}

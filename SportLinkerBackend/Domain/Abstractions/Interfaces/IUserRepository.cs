@@ -9,5 +9,6 @@ namespace Domain.Abstractions.Interfaces
         Task<bool> IsUserWithEmailExists(string email, CancellationToken cancellationToken);
         Task<RefreshToken?> GetRefreshTokenAsync(string refreshToken, CancellationToken cancellationToken);
         Task<User?> GetUserByIdAsync(int userId, CancellationToken cancellationToken);
+        Task<string?> GetUserNameAsync(int userId, CancellationToken cancellationToken);
     }
 }

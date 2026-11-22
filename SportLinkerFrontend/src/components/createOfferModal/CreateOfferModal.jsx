@@ -19,12 +19,9 @@ import ModalHeader from "../component-items/modal/ModalHeader.jsx";
 import SearchInput from "../component-items/input/SearchInput.jsx";
 import sportService from "../../api/sportService";
 import offerService from "../../api/offerService";
-import useAuth from "../../hooks/useAuth";
 import { localDateTimeToUtc, toLocalDateFields } from "../../utils/dateTime";
 
 const CreateOfferModal = ({ handleAddOffer, closeModal }) => {
-  const { user } = useAuth();
-
   const [sports, setSports] = useState([]);
   const [isSportsLoading, setIsSportsLoading] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -222,8 +219,7 @@ const CreateOfferModal = ({ handleAddOffer, closeModal }) => {
         mode: offerData.mode,
       };
 
-      const response = await offerService.createOffer(payload);
-      const createdId = response?.offerId || response?.id || response;
+      const { offerId, authorName } = await offerService.createOffer(payload);
 
       if (handleAddOffer) {
         handleAddOffer({
@@ -231,9 +227,9 @@ const CreateOfferModal = ({ handleAddOffer, closeModal }) => {
           date: dateString,
           sport: sportOptions.find((option) => option.value === String(offerData.sport))?.text || "",
           availability: "open",
-          id: createdId,
+          id: offerId,
           sportId: Number(offerData.sport),
-          author: user?.name || user?.userName || "Użytkownik",
+          author: authorName,
           currentPeople: 1,
           maxPeople: playersAmount,
         });

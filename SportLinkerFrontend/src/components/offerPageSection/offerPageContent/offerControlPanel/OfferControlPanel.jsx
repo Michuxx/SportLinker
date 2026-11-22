@@ -4,6 +4,7 @@ import OfferInfoPanel from "./offerInfoPanel/OfferInfoPanel";
 
 const OfferControlPanel = ({
   creationDate,
+  conversationId,
   status,
   openSlots,
   openEditModal,
@@ -14,6 +15,7 @@ const OfferControlPanel = ({
   return (
     <div className="offer-control-panel-container">
       <OfferActionPanel
+        conversationId={conversationId}
         openEditModal={openEditModal}
         openAddPeopleModal={openAddPeopleModal}
         isAuthor={isAuthor}

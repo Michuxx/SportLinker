@@ -529,6 +529,7 @@ const OfferPageSection = () => {
         isAuthor={isAuthor}
       />
       <OfferPageContent
+        conversationId={isMember ? offerData.conversationId : null}
         offerData={offerData}
         openSlots={openSlots}
         openEditModal={handleOpenEditModal}

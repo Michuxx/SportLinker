@@ -22,7 +22,7 @@ import useChat from "./useChat";
 import useConversationTyping from "./useConversationTyping";
 import { compareMessagePositions, hasReadMessage, isMessageInReadPeriod, isMessageReadBy, persistedMessage } from "../utils/conversationReads";
 
-const useMessaging = (user) => {
+const useMessaging = (user, route) => {
   const userId = user?.id;
   const { showToast } = useToast();
   const { subscribeMessages, subscribePresence, subscribeReads } = useChat();
@@ -202,7 +202,17 @@ const useMessaging = (user) => {
     [current, state.threads],
   );
 
-  const activeChat = current ? state.activeChat : null;
+  let activeChat = current ? state.activeChat : null;
+  if (current && route) {
+    if (route.conversationId) {
+      activeChat = state.conversations.find(chat => String(chat.id) === route.conversationId) ?? null;
+    } else if (route.draftUserId) {
+      const friend = state.friends.find(person => person.userId === route.draftUserId);
+      activeChat = friend ? friendChat(friend, state.conversations) : null;
+    } else {
+      activeChat = null;
+    }
+  }
   const activeKey = activeChat ? chatKey(activeChat) : null;
   const thread = state.threads[activeKey] ?? emptyThread();
   const markRead = useCallback(async (message) => {
@@ -443,6 +453,7 @@ const useMessaging = (user) => {
     thread,
     isSending: thread.items.some((item) => item.status === "pending"),
     isDeleting: state.deletingKey === activeKey && activeKey !== null,
+    removedRequestedChat: current && state.removedConversations.includes(Number(route?.conversationId)),
     removingFriendId: current ? state.removingFriendId : null,
     selectChat: (chat) => dispatch({ type: "select", chat }),
     selectFriend: (friend) =>
