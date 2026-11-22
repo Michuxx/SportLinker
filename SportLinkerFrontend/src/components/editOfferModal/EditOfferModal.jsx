@@ -15,7 +15,7 @@ import { CREATE_OFFER_VALUES } from "../../assets/CREATE_OFFER_VALUES";
 import { BsDoorOpen } from "react-icons/bs";
 import Textarea from "../component-items/textarea/Textarea";
 import RadioButton from "../component-items/radio/RadioButton";
-import Button from "../component-items/button/button";
+import Button from "../component-items/button/Button";
 import SearchInput from "../component-items/input/SearchInput";
 import { toLocalDateFields } from "../../utils/dateTime";
 

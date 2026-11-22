@@ -7,7 +7,7 @@ import { FiMessageSquare } from "react-icons/fi";
 import Select from "../../../component-items/select/Select";
 import { FiFlag } from "react-icons/fi";
 import Textarea from "../../../component-items/textarea/Textarea";
-import Button from "../../../component-items/button/button";
+import Button from "../../../component-items/button/Button";
 
 const ReportForm = ({ reportForm, errors, handleChange, handleSubmit }) => {
   return (

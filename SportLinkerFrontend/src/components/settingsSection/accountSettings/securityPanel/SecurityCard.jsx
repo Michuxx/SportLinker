@@ -1,5 +1,5 @@
 import "./securityPanel.css";
-import Button from "../../../component-items/button/button";
+import Button from "../../../component-items/button/Button";
 
 const SecurityCard = ({
   header,

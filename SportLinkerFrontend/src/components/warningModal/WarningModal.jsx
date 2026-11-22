@@ -1,6 +1,6 @@
 import { CiWarning } from "react-icons/ci";
 import "./warningModal.css";
-import Button from "../component-items/button/button";
+import Button from "../component-items/button/Button";
 import { MdClose } from "react-icons/md";
 
 const WarningModal = ({

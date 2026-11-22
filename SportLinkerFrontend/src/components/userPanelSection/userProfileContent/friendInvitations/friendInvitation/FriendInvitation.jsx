@@ -1,6 +1,6 @@
 import useDateFormat from "../../../../../hooks/useDateFormat";
 import Avatar from "../../../../component-items/avatar/Avatar";
-import Button from "../../../../component-items/button/button";
+import Button from "../../../../component-items/button/Button";
 import "./friendInvitation.css";
 import { FaCheck } from "react-icons/fa6";
 import { MdClose } from "react-icons/md";

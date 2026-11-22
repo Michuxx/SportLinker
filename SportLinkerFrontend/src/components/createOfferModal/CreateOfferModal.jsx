@@ -13,7 +13,7 @@ import Input from "../component-items/input/Input.jsx";
 import Textarea from "../component-items/textarea/Textarea.jsx";
 import { CREATE_OFFER_VALUES } from "../../assets/CREATE_OFFER_VALUES.js";
 import RadioButton from "../component-items/radio/RadioButton.jsx";
-import Button from "../component-items/button/button.jsx";
+import Button from "../component-items/button/Button.jsx";
 import { useState, useEffect } from "react";
 import ModalHeader from "../component-items/modal/ModalHeader.jsx";
 import SearchInput from "../component-items/input/SearchInput.jsx";

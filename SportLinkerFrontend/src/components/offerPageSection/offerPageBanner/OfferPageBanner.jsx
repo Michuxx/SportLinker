@@ -1,7 +1,7 @@
 import "./offerPageBanner.css";
 import OfferPageTags from "./offerPageTags/OfferPageTags";
 import OfferMatchCards from "./offerMatchCards/OfferMatchCards";
-import Button from "../../component-items/button/button";
+import Button from "../../component-items/button/Button";
 import { FaCheck } from "react-icons/fa6";
 import { MdClose } from "react-icons/md";
 import { MdOutlineAccessTime } from "react-icons/md";

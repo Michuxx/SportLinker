@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router";
-import Button from "../component-items/button/button.jsx";
+import Button from "../component-items/button/Button.jsx";
 import Logo from "../component-items/logo/Logo.jsx";
 import Logotype from "../component-items/logo/Logotype.jsx";
 import { IoIosArrowDown } from "react-icons/io";

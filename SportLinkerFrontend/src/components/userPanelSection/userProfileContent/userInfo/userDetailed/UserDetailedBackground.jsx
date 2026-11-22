@@ -1,5 +1,5 @@
 import "./userDetailed.css";
-import Button from "../../../../component-items/button/button";
+import Button from "../../../../component-items/button/Button";
 import { BiEditAlt } from "react-icons/bi";
 import { FiSave } from "react-icons/fi";
 import { MdClose } from "react-icons/md";

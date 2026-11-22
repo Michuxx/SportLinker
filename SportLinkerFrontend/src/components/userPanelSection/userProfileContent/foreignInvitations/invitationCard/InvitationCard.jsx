@@ -1,6 +1,6 @@
 import "./invitationCard.css";
 import Tag from "../../../../component-items/tags/Tag";
-import Button from "../../../../component-items/button/button";
+import Button from "../../../../component-items/button/Button";
 import Avatar from "../../../../component-items/avatar/Avatar";
 import OfferCardDate from "../../../../offerSection/offerCard/OfferCardDate";
 import OfferCardLocation from "../../../../offerSection/offerCard/OfferCardLocation";

@@ -3,7 +3,7 @@ import { useState } from "react";
 import UserProfileLink from "../../component-items/userProfileLink/UserProfileLink";
 import useLastActive from "../../../hooks/useLastActive";
 import OnlineAvatar from "../../component-items/avatar/OnlineAvatar";
-import Button from "../../component-items/button/button";
+import Button from "../../component-items/button/Button";
 import ModalBackground from "../../component-items/modal/ModalBackground";
 import ParticipantsModal from "../../participantsModal/ParticipantsModal";
 import { FiRefreshCw, FiUsers } from "react-icons/fi";

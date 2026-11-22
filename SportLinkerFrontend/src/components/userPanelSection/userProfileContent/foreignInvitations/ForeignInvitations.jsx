@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import InvitationCard from "./invitationCard/InvitationCard";
 import NullInvitations from "./nullInvitations/NullInvitations";
 import NullComponent from "../../../component-items/nullComponent/NullComponent";
-import Button from "../../../component-items/button/button";
+import Button from "../../../component-items/button/Button";
 import useAuth from "../../../../hooks/useAuth";
 import useUserOfferList from "../../../../hooks/useUserOfferList";
 import offerService from "../../../../api/offerService";

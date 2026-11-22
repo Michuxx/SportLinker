@@ -1,5 +1,5 @@
 import "./dropdown.css";
-import Button from "../button/button";
+import Button from "../button/Button";
 import { useEffect, useRef } from "react";
 
 const Dropdown = ({

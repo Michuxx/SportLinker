@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import OfferStatusCard from "./offerStatusCard/OfferStatusCard";
-import NullStatuses from "./nullStatuses/nullStatuses";
+import NullStatuses from "./nullStatuses/NullStatuses";
 import ModalBackground from "../../../component-items/modal/ModalBackground";
 import WarningModal from "../../../warningModal/WarningModal";
 import NullComponent from "../../../component-items/nullComponent/NullComponent";
-import Button from "../../../component-items/button/button";
+import Button from "../../../component-items/button/Button";
 import { BsDoorOpenFill } from "react-icons/bs";
 import useAuth from "../../../../hooks/useAuth";
 import useUserOfferList from "../../../../hooks/useUserOfferList";

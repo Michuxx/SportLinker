@@ -1,6 +1,6 @@
 import "./offerMemberCard.css";
 import Avatar from "../../../../component-items/avatar/Avatar";
-import Button from "../../../../component-items/button/button";
+import Button from "../../../../component-items/button/Button";
 import { FaRegTrashAlt } from "react-icons/fa";
 import { useState } from "react";
 import BackgroundModal from "../../../../component-items/modal/ModalBackground";

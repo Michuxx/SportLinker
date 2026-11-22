@@ -1,7 +1,7 @@
 import "./offerFilter.css";
 import { LuFilter } from "react-icons/lu";
 import SimpleOfferFilter from "./SimpleOfferFilter.jsx";
-import Button from "../component-items/button/button.jsx";
+import Button from "../component-items/button/Button.jsx";
 import AdvancedOfferFilter from "./AdvancedOfferFilter.jsx";
 import { IoIosArrowUp } from "react-icons/io";
 import { IoIosArrowDown } from "react-icons/io";

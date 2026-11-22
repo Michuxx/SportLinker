@@ -1,5 +1,5 @@
 import Header from "../headerSection/Header";
-import WelcomeBanner from "../bannerSection/welcomeBanner";
+import WelcomeBanner from "../bannerSection/WelcomeBanner";
 import OfferSection from "../offerSection/OfferSection";
 import ModalBackground from "../component-items/modal/ModalBackground";
 import AuthModal from "../authModal/AuthModal";

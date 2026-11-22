@@ -13,19 +13,17 @@ const value = {
 };
 
 createRoot(document.getElementById("root")).render(
-  <StrictMode>
-    <PrimeReactProvider value={value}>
-      <ToastProvider>
-        <AuthProvider>
-          <ChatProvider>
-            <BrowserRouter>
-              <Routes>
-                <Route path="/*" element={<App />} />
-              </Routes>
-            </BrowserRouter>
-          </ChatProvider>
-        </AuthProvider>
-      </ToastProvider>
-    </PrimeReactProvider>
-  </StrictMode>,
+  <PrimeReactProvider value={value}>
+    <ToastProvider>
+      <AuthProvider>
+        <ChatProvider>
+          <BrowserRouter>
+            <Routes>
+              <Route path="/*" element={<App />} />
+            </Routes>
+          </BrowserRouter>
+        </ChatProvider>
+      </AuthProvider>
+    </ToastProvider>
+  </PrimeReactProvider>,
 );

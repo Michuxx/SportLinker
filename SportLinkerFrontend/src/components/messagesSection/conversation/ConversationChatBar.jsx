@@ -1,5 +1,5 @@
 import { useState } from "react";
-import Button from "../../component-items/button/button";
+import Button from "../../component-items/button/Button";
 import Input from "../../component-items/input/Input";
 import { BiSolidSend } from "react-icons/bi";
 import "./conversation.css";

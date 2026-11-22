@@ -2,7 +2,7 @@ import { useState } from "react";
 import "./authModal.css";
 import Login from "./Login";
 import Register from "./Reigster";
-import Button from "../component-items/button/button";
+import Button from "../component-items/button/Button";
 
 const AuthModal = ({ loginSelection = true, closeModal }) => {
   const [isLogin, setIsLogin] = useState(loginSelection);

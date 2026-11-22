@@ -1,4 +1,4 @@
-import Button from "../../../component-items/button/button";
+import Button from "../../../component-items/button/Button";
 import MapView from "../../../component-items/mapView/MapView";
 import NullMapView from "../../../component-items/mapView/NullMapView";
 import "./offerMapLocation.css";

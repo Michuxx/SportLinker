@@ -1,5 +1,5 @@
 import { FiAlertCircle, FiLoader, FiLock } from "react-icons/fi";
-import Button from "../../../../component-items/button/button";
+import Button from "../../../../component-items/button/Button";
 import NullComponent from "../../../../component-items/nullComponent/NullComponent";
 import "./joinedOffersFeedback.css";
 

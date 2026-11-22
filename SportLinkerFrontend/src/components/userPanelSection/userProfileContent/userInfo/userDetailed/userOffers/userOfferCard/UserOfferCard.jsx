@@ -4,7 +4,7 @@ import OfferCardDescription from "../../../../../../offerSection/offerCard/Offer
 import OfferCardLocation from "../../../../../../offerSection/offerCard/OfferCardLocation";
 import OfferCardPeople from "../../../../../../offerSection/offerCard/OfferCardPeople";
 import "./userOfferCard.css";
-import Button from "../../../../../../component-items/button/button";
+import Button from "../../../../../../component-items/button/Button";
 import { FaRegTrashAlt } from "react-icons/fa";
 import { Link } from "react-router";
 import OfferCardMode from "../../../../../../offerSection/offerCard/OfferCardMode";

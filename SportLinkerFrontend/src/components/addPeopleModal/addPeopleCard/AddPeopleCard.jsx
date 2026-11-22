@@ -1,5 +1,5 @@
 import Avatar from "../../component-items/avatar/Avatar";
-import Button from "../../component-items/button/button";
+import Button from "../../component-items/button/Button";
 import Tag from "../../component-items/tags/Tag";
 import "./addPeopleCard.css";
 import { FaCheck } from "react-icons/fa6";

@@ -1,4 +1,4 @@
-import Button from "../button/button";
+import Button from "../button/Button";
 import "./modalBackground.css";
 import { MdClose } from "react-icons/md";
 

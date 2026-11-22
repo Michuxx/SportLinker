@@ -1,4 +1,4 @@
-import Button from "../component-items/button/button";
+import Button from "../component-items/button/Button";
 import Input from "../component-items/input/Input";
 import InputField from "../component-items/inputField/InputField";
 import Logo from "../component-items/logo/Logo";

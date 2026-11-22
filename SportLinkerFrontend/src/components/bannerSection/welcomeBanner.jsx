@@ -5,7 +5,7 @@ import { LuTrophy } from "react-icons/lu";
 import { GrLocation } from "react-icons/gr";
 import { IoPlayOutline } from "react-icons/io5";
 import { FaPlus } from "react-icons/fa6";
-import Button from "../component-items/button/button";
+import Button from "../component-items/button/Button";
 
 const WelcomeBanner = ({ handleClick, showOfferModal }) => {
   return (

@@ -3,7 +3,7 @@ import Tag from "../../../../component-items/tags/Tag";
 import OfferCardDate from "../../../../offerSection/offerCard/OfferCardDate";
 import OfferCardLocation from "../../../../offerSection/offerCard/OfferCardLocation";
 import OfferCardPeople from "../../../../offerSection/offerCard/OfferCardPeople";
-import Button from "../../../../component-items/button/button";
+import Button from "../../../../component-items/button/Button";
 import { MdClose } from "react-icons/md";
 import { Link } from "react-router";
 

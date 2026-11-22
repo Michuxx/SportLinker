@@ -1,6 +1,6 @@
 import NullComponent from "../../../../../../component-items/nullComponent/NullComponent";
 import "./nullOffers.css";
-import Button from "../../../../../../component-items/button/button";
+import Button from "../../../../../../component-items/button/Button";
 
 const NullOffers = ({ isOwner = false, onCreate }) => (
   <div className="null-offers-wrapper">

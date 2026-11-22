@@ -1,7 +1,7 @@
 import MapView from "../../../../component-items/mapView/MapView";
 import "./userDetailed.css";
 import UserDetailedBackground from "./UserDetailedBackground";
-import UserDetailedDescription from "./userDetailedDescription";
+import UserDetailedDescription from "./UserDetailedDescription";
 import UserDetailedSport from "./UserDetailedSport";
 import UserStatsCard from "./userStats/UserStatsCard";
 

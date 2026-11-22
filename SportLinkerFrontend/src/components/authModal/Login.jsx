@@ -4,7 +4,7 @@ import Logo from "../component-items/logo/Logo";
 import { MdMailOutline } from "react-icons/md";
 import { GoLock } from "react-icons/go";
 import "./login.css";
-import Button from "../component-items/button/button";
+import Button from "../component-items/button/Button";
 import { useState } from "react";
 import useAuth from "../../hooks/useAuth";
 import { getErrorMessage } from "../../utils/apiErrorHelper";

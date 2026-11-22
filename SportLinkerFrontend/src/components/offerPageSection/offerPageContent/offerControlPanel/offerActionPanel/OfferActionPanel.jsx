@@ -1,5 +1,5 @@
 import "./offerActionPanel.css";
-import Button from "../../../../component-items/button/button";
+import Button from "../../../../component-items/button/Button";
 import { FiMessageCircle } from "react-icons/fi";
 import { BsShare } from "react-icons/bs";
 import { FiFlag } from "react-icons/fi";

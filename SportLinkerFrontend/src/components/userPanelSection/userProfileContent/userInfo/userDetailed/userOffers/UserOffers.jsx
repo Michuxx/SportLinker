@@ -4,7 +4,7 @@ import UserOfferCard from "./userOfferCard/UserOfferCard";
 import "./userOffers.css";
 import ModalBackground from "../../../../../component-items/modal/ModalBackground";
 import PageTitle from "../../../../../pageTitle/PageTitle";
-import Button from "../../../../../component-items/button/button";
+import Button from "../../../../../component-items/button/Button";
 import CreateOfferModal from "../../../../../createOfferModal/CreateOfferModal";
 import NullComponent from "../../../../../component-items/nullComponent/NullComponent";
 import useUserOfferList from "../../../../../../hooks/useUserOfferList";

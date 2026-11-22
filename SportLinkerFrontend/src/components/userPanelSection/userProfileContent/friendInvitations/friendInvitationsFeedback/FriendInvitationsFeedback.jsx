@@ -1,5 +1,5 @@
 import NullComponent from "../../../../component-items/nullComponent/NullComponent";
-import Button from "../../../../component-items/button/button";
+import Button from "../../../../component-items/button/Button";
 
 const FriendInvitationsFeedback = ({ type, onRetry }) => {
   if (type === "login") return <NullComponent icon="🔒" title="Zaloguj się" text="Zaloguj się, aby zobaczyć zaproszenia do znajomych." />;
