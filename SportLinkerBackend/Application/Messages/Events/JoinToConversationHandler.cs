@@ -5,7 +5,7 @@ using MediatR;
 
 namespace Application.Messages.Events
 {
-    public sealed class JoinToConversationHandler(IMessageRepository messageRepository) : INotificationHandler<DomainEventNotification>
+    public sealed class JoinToConversationHandler(IMessageRepository messageRepository, IUserRepository userRepository) : INotificationHandler<DomainEventNotification>
     {
         public async Task Handle(DomainEventNotification notification, CancellationToken cancellationToken)
         {
@@ -25,6 +25,14 @@ namespace Application.Messages.Events
             {
                 throw new InvalidOperationException(result.Error.Message);
             }
+
+            var user = await userRepository.GetUserByIdAsync(joined.UserId, cancellationToken);
+            if(user is null)
+            {
+                throw new InvalidOperationException($"Nie znaleziono użytkownika o id {joined.UserId}.");
+            }
+
+            conversation.AddSystemMessage($"{user.PersonalData.Name} dołączył(a) do oferty.");
 
             return;
         }

@@ -234,6 +234,12 @@ namespace Infrastructure.Database.Migrations
                     b.Property<int>("ConversationId")
                         .HasColumnType("int");
 
+                    b.Property<string>("MessageType")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("nvarchar(max)")
+                        .HasDefaultValue("User");
+
                     b.Property<DateTime>("SendAt")
                         .HasColumnType("datetime2");
 

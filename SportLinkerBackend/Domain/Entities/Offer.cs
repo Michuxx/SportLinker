@@ -132,11 +132,11 @@ namespace Domain.Entities
                 }
 
                 Participants.Remove(participant);
-                RaiseDomainEvent(new OfferLeave(Id, userId));
+                RaiseDomainEvent(new OfferLeave(Id, userId, newAuthor.UserId));
                 return result;
             }
             Participants.Remove(participant);
-            RaiseDomainEvent(new OfferLeave(Id, userId));
+            RaiseDomainEvent(new OfferLeave(Id, userId, null));
             return Result<bool>.Success(true);
         }
 
@@ -167,7 +167,7 @@ namespace Domain.Entities
             }
 
             Participants.Remove(participant);
-            RaiseDomainEvent(new OfferLeave(Id, userId));
+            RaiseDomainEvent(new OfferLeave(Id, userId, null));
             return Result<bool>.Success(true);
         }
 

@@ -21,6 +21,7 @@ namespace Domain.Events
 
     public sealed record OfferLeave(
         int OfferId,
-        int UserId
+        int UserId,
+        int? NewAuthorId
         ) : DomainEvent;
 }

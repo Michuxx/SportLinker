@@ -4,6 +4,7 @@ using Application.Abstractions.Data;
 using Application.Messages.Dtos;
 using Dapper;
 using Domain.Abstractions;
+using Domain.Enums;
 using Domain.Errors;
 
 namespace Application.Messages.GetConversationMessages
@@ -23,10 +24,7 @@ namespace Application.Messages.GetConversationMessages
                 || query.BeforeSendAt.HasValue != query.BeforeId.HasValue
                 || query.BeforeId is <= 0)
             {
-                return Result<MessagesPageDto>.Failure(
-                    new Error(
-                        "INVALID_MESSAGE_PAGINATION",
-                        "Nieprawidłowe parametry pobierania wiadomości."));
+                return Result<MessagesPageDto>.Failure(MessageErrors.ParticipantNotLeft);
             }
 
             using var connection = _sqlConnectionFactory.CreateConnection();
@@ -64,13 +62,18 @@ namespace Application.Messages.GetConversationMessages
             SELECT TOP (@Take)
                 m.Id,
                 m.SenderId,
-                COALESCE(
-                    sender.PersonalData_Name,
-                    N'USUNIĘTY UŻYTKOWNIK'
-                ) AS SenderName,
+                    CASE
+                    WHEN m.MessageType = @SystemMessageType
+                        THEN N'System'
+                    ELSE COALESCE(
+                        sender.PersonalData_Name,
+                        N'USUNIĘTY UŻYTKOWNIK'
+                    )
+                END AS SenderName,
                 m.Content,
                 m.SendAt,
                 m.ClientMessageId,
+                m.MessageType,
                 CAST(
                     CASE WHEN m.SenderId = @UserId
                         THEN 1 ELSE 0
@@ -147,7 +150,8 @@ namespace Application.Messages.GetConversationMessages
                     UserId = userId,
                     Take = query.PageSize + 1,
                     BeforeSendAt = query.BeforeSendAt?.UtcDateTime,
-                    query.BeforeId
+                    query.BeforeId,
+                    SystemMessageType = MessageKindEnum.System.ToString()
                 },
                 cancellationToken: cancellationToken);
 

@@ -196,5 +196,10 @@ namespace Domain.Entities
 
             return Result<int>.Failure(MessageErrors.ParticipantNotFound);
         }
+        public void AddSystemMessage(string content)
+        {
+            Message message = Message.CreateSystem(Id, content);
+            Messages.Add(message);
+        }
     }
 }

@@ -1,4 +1,6 @@
-﻿namespace Application.Messages.Dtos
+﻿using Domain.Enums;
+
+namespace Application.Messages.Dtos
 {
     public class ConversationMessageDto 
     {
@@ -9,6 +11,7 @@
         public DateTime SendAt { get; set; }
         public Guid ClientMessageId { get; set; }
         public bool IsOwnMessage { get; set; }
+        public MessageKindEnum MessageType { get; set; }
     }
 
     public sealed record MessageCursorDto(

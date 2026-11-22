@@ -1,6 +1,7 @@
 ﻿using Application.Abstractions.Messaging;
 using Application.Messages.Dtos;
 using Application.Messages.IntegrationEvents;
+using Domain.Enums;
 using Infrastructure.Database;
 using Microsoft.EntityFrameworkCore;
 
@@ -24,12 +25,15 @@ public sealed class MessageSentDispatcher(
                 m.Id,
                 m.ConversationId,
                 m.SenderId,
-                SenderName = m.Sender == null
-                    ? "USUNIĘTY UŻYTKOWNIK"
-                    : m.Sender.PersonalData.Name,
+                SenderName = m.MessageType == MessageKindEnum.System
+                    ? "System"
+                    : m.Sender == null
+                        ? "USUNIĘTY UŻYTKOWNIK"
+                        : m.Sender.PersonalData.Name,
                 m.Content,
                 m.SendAt,
-                m.ClientMessageId
+                m.ClientMessageId,
+                m.MessageType
             })
             .SingleOrDefaultAsync(cancellationToken);
 
@@ -60,7 +64,8 @@ public sealed class MessageSentDispatcher(
                 SendAt = DateTime.SpecifyKind(
                     message.SendAt, DateTimeKind.Utc),
                 ClientMessageId = message.ClientMessageId,
-                IsOwnMessage = message.SenderId == recipientId
+                IsOwnMessage = message.SenderId == recipientId,
+                MessageType = message.MessageType
             };
 
             await notifier.NotifyMessageAsync(

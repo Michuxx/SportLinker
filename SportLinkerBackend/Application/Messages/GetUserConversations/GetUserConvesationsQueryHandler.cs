@@ -74,8 +74,16 @@ namespace Application.Messages.GetUserConversations
 
                 lastMessage.Id AS LastMessageId,
                 CASE
-                    WHEN lastMessage.Id IS NULL THEN NULL
-                    ELSE COALESCE(sender.PersonalData_Name, N'USUNIĘTY UŻYTKOWNIK')
+                    WHEN lastMessage.Id IS NULL 
+                        THEN NULL
+
+                    WHEN lastMessage.MessageType = @SystemMessageType
+                        THEN N'System'
+
+                    ELSE COALESCE(
+                        sender.PersonalData_Name, 
+                        N'USUNIĘTY UŻYTKOWNIK'
+                        )
                 END AS LastMessageSenderName,
                 lastMessage.Content AS LastMessageText,
                 lastMessage.SendAt AS LastMessageTime,
@@ -114,7 +122,8 @@ namespace Application.Messages.GetUserConversations
                     m.Id,
                     m.SenderId,
                     m.Content,
-                    m.SendAt
+                    m.SendAt,
+                    m.MessageType
                 FROM Messages m
                 WHERE m.ConversationId = c.Id
                   AND EXISTS (
@@ -196,7 +205,8 @@ namespace Application.Messages.GetUserConversations
             {
                 _currentUser.UserId,
                 PrivateType = ConversationType.Private.ToString(),
-                GroupType = ConversationType.Group.ToString()
+                GroupType = ConversationType.Group.ToString(),
+                SystemMessageType = MessageKindEnum.System.ToString()
             },
             cancellationToken: cancellationToken);
 
