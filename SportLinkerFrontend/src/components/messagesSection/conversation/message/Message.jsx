@@ -1,3 +1,4 @@
+import UserProfileLink from "../../../component-items/userProfileLink/UserProfileLink";
 import useDateFormat from "../../../../hooks/useDateFormat";
 import Avatar from "../../../component-items/avatar/Avatar";
 import "./message.css";
@@ -5,18 +6,34 @@ import MessageReadReceipts from "../messageReadReceipts/MessageReadReceipts";
 
 const Message = ({ message, image, onRetry, disabled, readers = [], images, names }) => {
   const formattedDate = useDateFormat(message.timestamp);
+  const isSystemMessage = message.messageType === "System" || message.messageType === 1;
+
+  if (isSystemMessage) {
+    return (
+      <div className="system-message-wrapper">
+        <div className="system-message-divider">
+          <p className="system-message-text">{message.text}</p>
+        </div>
+        <span className="message-read-marker" data-read-message-id={message.id} aria-hidden="true" />
+      </div>
+    );
+  }
 
   return (
     <div
       className={`message-wrapper ${message.isOwnMessage ? "own-message" : ""}`}
     >
       <div className="avatar-message-wrapper">
-        <Avatar size={2} image={message.senderImageUrl || image} />
+        <UserProfileLink userId={message.senderId} name={message.senderName} className="user-profile-avatar-link">
+          <Avatar size={2} image={message.senderImageUrl || image} />
+        </UserProfileLink>
       </div>
       <div className="message-info-wrapper">
-        <p className="message-sender-name">{`${
-          message.isOwnMessage ? "Ja" : message.senderName
-        }`}</p>
+        <p className="message-sender-name">
+          <UserProfileLink userId={message.senderId} name={message.senderName}>
+            {message.isOwnMessage ? "Ja" : message.senderName}
+          </UserProfileLink>
+        </p>
         <div className="message-content">
           <p>{message.text}</p>
           <div className="message-date">

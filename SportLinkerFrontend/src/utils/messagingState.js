@@ -225,6 +225,8 @@ export const messagingReducer = (state, action) => {
     const addUnread = !duplicate && !baselineIncludes && !action.message.isOwnMessage &&
       String(action.message.senderId) !== String(state.userId) &&
       !isMessageReadBy(target.readStates ?? [], state.userId, action.message);
+    const needsConversationRefresh = !knownChat && !action.conversation;
+
     const metadata = action.conversation ?? {
       type: "unknown", name: "Nowa rozmowa", canSendMessages: false, provisional: true,
     };
@@ -245,6 +247,8 @@ export const messagingReducer = (state, action) => {
       activeChat: activeDraft || state.activeChat?.id === id
         ? { ...state.activeChat, ...chat }
         : state.activeChat,
+      realtimeVersion: state.realtimeVersion + (needsConversationRefresh ? 1 : 0),
+      presenceRevision: needsConversationRefresh ? revision : state.presenceRevision,
       conversations: withConversationPreview(state.conversations, chat, action.message),
       friends: state.friends.map((friend) =>
         Number(friend.userId) === draftRecipientId

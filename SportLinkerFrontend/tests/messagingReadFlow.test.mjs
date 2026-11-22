@@ -184,3 +184,71 @@ test("live reader avatar advances on a just-sent message before the sender recei
   assert.deepEqual(calls, ["friends", "conversations", "history", "send"]);
   harness.dispose();
 });
+
+
+test("the first message hydrates an unknown conversation and enables replies without reloading the page", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const calls = [];
+  let completeMetadata;
+  let conversationLoads = 0;
+  let sentBody;
+  bridge.service = {
+    async getFriends() { calls.push("friends"); return []; },
+    async getConversations() {
+      calls.push("conversations");
+      if (++conversationLoads === 1) return [];
+      return new Promise((resolve) => { completeMetadata = resolve; });
+    },
+    async getMessages() { return { items: [message(10)], hasMore: false, readStates: [] }; },
+    async sendMessage(body) { calls.push("send"); sentBody = body; return true; },
+  };
+  const harness = bridge.harness = createHookHarness();
+  t.after(() => harness.dispose());
+  const user = { id: 2, name: "Admin" };
+  harness.render = () => useMessaging(user);
+  await harness.flush();
+
+  bridge.messages({ conversationId: 91, message: message(10) });
+  await harness.flush();
+  const temporary = harness.result.chatPeople.conversations[0];
+  assert.equal(temporary.provisional, true);
+  assert.equal(temporary.canSendMessages, false);
+  harness.result.selectChat(temporary);
+  await harness.flush();
+
+  t.mock.timers.tick(150);
+  await harness.flush();
+  assert.equal(conversationLoads, 2);
+
+  // A newer message arriving during GET must survive the metadata response.
+  bridge.messages({ conversationId: 91, message: message(11) });
+  await harness.flush();
+  completeMetadata([{
+    id: 91, type: "Private", name: "Anna", recipientUserId: 12,
+    canSendMessages: true, unreadCount: 1,
+    lastMessageId: 10, lastMessageSenderName: "Anna",
+    lastMessageText: "Cześć", lastMessageTime: message(10).sendAt,
+  }]);
+  await harness.flush();
+
+  assert.equal(harness.result.activeChat.id, 91);
+  assert.equal(harness.result.activeChat.name, "Anna");
+  assert.equal(harness.result.activeChat.type, "private");
+  assert.equal(harness.result.activeChat.recipientUserId, 12);
+  assert.equal(harness.result.activeChat.canSendMessages, true);
+  assert.notEqual(harness.result.activeChat.provisional, true);
+  assert.deepEqual(harness.result.thread.items.map((item) => item.id), [10, 11]);
+  assert.equal(harness.result.chatPeople.conversations[0].lastMessage.id, 11);
+
+  assert.equal(await harness.result.sendMessage("Odpowiedź"), true);
+  await harness.flush();
+  assert.equal(sentBody.conversationId, 91);
+  assert.equal(sentBody.content, "Odpowiedź");
+
+  bridge.messages({ conversationId: 91, message: message(12) });
+  await harness.flush();
+  t.mock.timers.tick(1000);
+  await harness.flush();
+  assert.equal(conversationLoads, 2);
+  assert.deepEqual(calls, ["friends", "conversations", "conversations", "friends", "send"]);
+});

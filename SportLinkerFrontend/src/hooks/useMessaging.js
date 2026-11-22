@@ -152,8 +152,8 @@ const useMessaging = (user) => {
     });
   }, [userId, subscribePresence]);
 
-  // Presence currently carries only a user ID, so its existing refresh remains
-  // separate. MessageReceived and ConversationRead never trigger this effect.
+  // Refresh metadata on presence changes and the first message in an unknown
+  // conversation. Messages in known conversations and read receipts stay local.
   useEffect(() => {
     const session = sessionRef.current;
     if (!current || !userId || !session || state.realtimeVersion === 0) return;
