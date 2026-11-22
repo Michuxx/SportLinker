@@ -27,6 +27,7 @@ namespace Application.Messages.GetUserConversations
             SELECT
                 c.Id,
                 c.Type,
+                o.Id AS RelatedOfferId,
                 CASE
                     WHEN c.Type = @PrivateType
                         THEN COALESCE(recipient.PersonalData_Name, N'USUNIĘTY UŻYTKOWNIK')

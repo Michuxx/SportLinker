@@ -9,6 +9,7 @@ namespace Application.Messages.Dtos
         public string Name { get; set; } = default!;
         public string? ImageUrl { get; set; }
         public int? RecipientUserId { get; set; }
+        public int? RelatedOfferId { get; set; }
 
         public bool? IsOnline { get; set; }
         public DateTime? LastTimeOnline { get; set; }
