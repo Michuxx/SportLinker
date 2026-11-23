@@ -6,6 +6,9 @@ const SecurityPanel = ({ options }) => {
     <div className="security-settings-wrapper">
       {options.map((card) => (
         <SecurityCard
+          key={card.header}
+          onClick={card.onClick}
+          disabled={card.disabled}
           header={card.header}
           text={card.text}
           borderColor={card.borderColor}

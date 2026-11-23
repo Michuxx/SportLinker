@@ -15,4 +15,6 @@ public interface IFriendshipRepository
     void AddFriendRequest(FriendRequest friendRequest);
     void RemoveFriendRequest(FriendRequest friendRequest);
     Task<List<int>> GetFriendIdsAsync(int userId, CancellationToken cancellationToken);
+    Task RemoveRelationshipsForUserAsync(
+    int userId, CancellationToken cancellationToken);
 }

@@ -10,5 +10,6 @@ namespace Domain.Abstractions.Interfaces
         Task<RefreshToken?> GetRefreshTokenAsync(string refreshToken, CancellationToken cancellationToken);
         Task<User?> GetUserByIdAsync(int userId, CancellationToken cancellationToken);
         Task<string?> GetUserNameAsync(int userId, CancellationToken cancellationToken);
+        void DeleteUser(User user);
     }
 }

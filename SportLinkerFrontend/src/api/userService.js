@@ -22,6 +22,11 @@ export const resolveImageUrl = (path) => {
 };
 
 export const userService = {
+  async deleteAccount() {
+    const response = await apiClient.delete("/Users/account");
+    return response.data;
+  },
+
   async getFriendInvitations({ signal } = {}) {
     const response = await apiClient.get("/Users/friendInvitations", { signal });
     return response.data;

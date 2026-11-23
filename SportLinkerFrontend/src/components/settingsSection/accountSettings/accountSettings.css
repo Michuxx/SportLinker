@@ -39,3 +39,17 @@
   height: 1.75rem;
   background: transparent;
 }
+
+.delete-account-dialog {
+  margin: auto;
+  width: min(28rem, calc(100% - 2rem));
+  padding: 1.5rem;
+  border: 0;
+  border-radius: 1rem;
+}
+.delete-account-dialog::backdrop { background: rgb(0 0 0 / 35%); }
+.delete-account-dialog form { display: grid; gap: 1rem; }
+.delete-account-dialog input { border: 1px solid #94a3b8; border-radius: .5rem; padding: .6rem; }
+.delete-account-actions { display: flex; justify-content: flex-end; gap: .75rem; }
+.delete-account-actions button:disabled { opacity: .55; cursor: not-allowed; }
+.delete-account-dialog [role="alert"] { color: #b91c1c; }

@@ -1,5 +1,6 @@
 ﻿using Domain.Abstractions.Interfaces;
 using Domain.Entities;
+using Domain.Enums;
 using Infrastructure.Database;
 using Microsoft.EntityFrameworkCore;
 
@@ -124,6 +125,15 @@ namespace Infrastructure.Repositories
                     (p.LeftAt == null || m.SendAt < p.LeftAt)))
                 .Select(p => p.UserId)
                 .Distinct()
+                .ToListAsync(cancellationToken);
+        }
+
+        public async Task<List<Conversation>> GetPrivateConversationsForUserAsync(int userId, CancellationToken cancellationToken)
+        {
+            return await _context.Conversations
+                .Where(c => c.Type == ConversationType.Private
+                    && c.Participants.Any(p => p.UserId == userId))
+                .Include(c => c.Participants)
                 .ToListAsync(cancellationToken);
         }
     }

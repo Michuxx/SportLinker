@@ -31,5 +31,27 @@ namespace Infrastructure.Repositories
         {
             _dbContext.Remove(offer);
         }
+
+        public void DeleteOffers(List<Offer> offers)
+        {
+            _dbContext.RemoveRange(offers);
+        }
+
+        public async Task<List<Offer>> GetOffersByUserIdAsync(int userId)
+        {
+            return await _dbContext.Offers
+                .Include(x => x.Participants)
+                .Where(x => x.Participants.Any(c => c.UserId == userId))
+                .ToListAsync();
+        }
+
+        public async Task RemoveRequestsForUserAsync(int userId, CancellationToken cancellationToken)
+        {
+            var requests = await _dbContext.OfferRequests
+                .Where(r => r.UserId == userId)
+                .ToListAsync(cancellationToken);
+
+            _dbContext.OfferRequests.RemoveRange(requests);
+        }
     }
 }

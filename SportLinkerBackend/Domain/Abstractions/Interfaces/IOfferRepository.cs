@@ -7,5 +7,8 @@ namespace Domain.Abstractions.Interfaces
         void AddOffer(Offer offer);
         Task<Offer?> GetOfferByIdAsync(int offerId);
         void DeleteOffer(Offer offer);
+        Task<List<Offer>> GetOffersByUserIdAsync(int userId);
+        void DeleteOffers(List<Offer> offers);
+        Task RemoveRequestsForUserAsync(int userId, CancellationToken cancellationToken);
     }
 }

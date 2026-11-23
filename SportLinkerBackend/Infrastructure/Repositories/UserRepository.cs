@@ -49,5 +49,10 @@ namespace Infrastructure.Repositories
                 .Include(u => u.FavouriteUserSports)
                 .FirstOrDefaultAsync(u => u.Id == userId, cancellationToken);
         }
+
+        public void DeleteUser(User user)
+        {
+            _dbContext.Remove(user);
+        }
     }
 }

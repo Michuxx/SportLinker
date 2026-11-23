@@ -1,4 +1,5 @@
 using Application.Users.CreateUser;
+using Application.Users.DeleteAccount;
 using Application.Users.Dtos;
 using Application.Users.GetJoinedOffers;
 using Application.Users.GetUserData;
@@ -193,6 +194,19 @@ namespace Presentation.Controllers
         public async Task<IActionResult> GetUserFriendInvitations([FromQuery] GetUserFriendInvitationsQuery query, CancellationToken cancellationToken)
         {
             var result = await _sender.Send(query, cancellationToken);
+            if (!result.IsSuccess)
+            {
+                return BadRequest(new { message = result.Error });
+            }
+            return Ok(result.Value);
+        }
+
+        [Authorize]
+        [HttpDelete("account")]
+        public async Task<IActionResult> DeleteAccount(CancellationToken cancellationToken)
+        {
+            var command = new DeleteAccountCommand();
+            var result = await _sender.Send(command, cancellationToken);
             if (!result.IsSuccess)
             {
                 return BadRequest(new { message = result.Error });

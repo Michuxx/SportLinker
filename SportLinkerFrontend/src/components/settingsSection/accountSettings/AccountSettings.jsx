@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import UserDetailedBackground from "../../userPanelSection/userProfileContent/userInfo/userDetailed/UserDetailedBackground";
 import "./accountSettings.css";
+import DeleteAccountDialog from "./DeleteAccountDialog";
 import PersonalInfo from "./personalInfo/PersonalInfo";
 import SecurityPanel from "./securityPanel/SecurityPanel";
 import { MdOutlineAlternateEmail } from "react-icons/md";
@@ -14,6 +15,7 @@ import { useToast } from "../../../context/ToastContext";
 
 const AccountSettings = () => {
   const { user } = useAuth();
+  const [deleteForUser, setDeleteForUser] = useState(null);
   const { showToast } = useToast();
 
   const [userInfo, setUserInfo] = useState({
@@ -116,12 +118,14 @@ const AccountSettings = () => {
     },
     {
       header: "Usuń konto",
-      text: "Usunięcie konta jest nieodwracalne. Wszystkie Twoje dane zostaną trwale usunięte.",
+      text: "Usunięcie konta jest nieodwracalne. Twoje dotychczasowe wiadomości pozostaną w historii rozmów.",
       borderColor: "rgb(254 202 202)",
       bgColor: "rgb(254 242 242)",
       fontColor: "rgb(185 28 28)",
       buttonStyle: "classicRedButton",
       buttonText: "Usuń konto",
+      onClick: () => setDeleteForUser(user.id),
+      disabled: !user?.id || isSaving,
       buttonIcon: <FaRegTrashAlt size={20} />,
     },
   ];
@@ -267,6 +271,9 @@ const AccountSettings = () => {
           />
         )}
       </UserDetailedBackground>
+      {user?.id && deleteForUser === user.id && (
+        <DeleteAccountDialog onClose={() => setDeleteForUser(null)} />
+      )}
       <div className="acc-security-settings">
         <UserDetailedBackground title="Prywatność">
           <SecurityPanel options={securityOptions} />

@@ -39,25 +39,7 @@ namespace Infrastructure.Database
         public override async Task<int> SaveChangesAsync(
             CancellationToken cancellationToken = default)
         {
-            while (true)
-            {
-                var events = ChangeTracker
-                    .Entries<Offer>()
-                    .SelectMany(entry => entry.Entity.DequeueDomainEvents())
-                    .ToArray();
-
-                if (events.Length == 0)
-                {
-                    break;
-                }
-
-                foreach (var domainEvent in events)
-                {
-                    await _publisher.Publish(
-                        new DomainEventNotification(domainEvent),
-                        cancellationToken);
-                }
-            }
+            await DispatchDomainEventsAsync(cancellationToken);
 
             var newMessages = ChangeTracker
                 .Entries<Message>()
@@ -74,7 +56,7 @@ namespace Infrastructure.Database
 
             var affectedRows = await base.SaveChangesAsync(cancellationToken);
 
-            foreach(var message in newMessages)
+            foreach (var message in newMessages)
             {
                 var integrationEvent = new MessageSentIntegrationEvent(
                     MessageId: message.Id,
@@ -96,6 +78,28 @@ namespace Infrastructure.Database
             await transaction.CommitAsync(cancellationToken);
 
             return affectedRows;
+        }
+    
+
+    public async Task DispatchDomainEventsAsync(CancellationToken cancellationToken)
+        {
+            while (true)
+            {
+                var events = ChangeTracker
+                    .Entries<Offer>()
+                    .SelectMany(entry => entry.Entity.DequeueDomainEvents())
+                    .ToArray();
+
+                if (events.Length == 0)
+                    return;
+
+                foreach (var domainEvent in events)
+                {
+                    await _publisher.Publish(
+                        new DomainEventNotification(domainEvent),
+                        cancellationToken);
+                }
+            }
         }
     }
 }

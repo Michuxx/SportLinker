@@ -67,4 +67,19 @@ internal sealed class FriendshipRepository(ApplicationDbContext dbContext)
             .Distinct()
             .ToListAsync(cancellationToken);
     }
+
+    public async Task RemoveRelationshipsForUserAsync(
+    int userId, CancellationToken cancellationToken)
+    {
+        var friendships = await dbContext.Friendships
+            .Where(f => f.FirstUserId == userId || f.SecondUserId == userId)
+            .ToListAsync(cancellationToken);
+
+        var requests = await dbContext.FriendRequests
+            .Where(r => r.SenderId == userId || r.ReceiverId == userId)
+            .ToListAsync(cancellationToken);
+
+        dbContext.Friendships.RemoveRange(friendships);
+        dbContext.FriendRequests.RemoveRange(requests);
+    }
 }

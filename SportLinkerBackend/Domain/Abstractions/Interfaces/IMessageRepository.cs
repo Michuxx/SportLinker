@@ -18,5 +18,6 @@ namespace Domain.Abstractions.Interfaces
             int conversationId,
             int messageId,
             CancellationToken cancellationToken);
+        Task<List<Conversation>> GetPrivateConversationsForUserAsync(int userId, CancellationToken cancellationToken);
     }
 }

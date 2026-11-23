@@ -10,6 +10,8 @@ const SecurityCard = ({
   buttonStyle,
   buttonText,
   buttonIcon,
+  onClick,
+  disabled,
 }) => {
   return (
     <div
@@ -19,7 +21,7 @@ const SecurityCard = ({
       <h4 style={{ color: fontColor }}>{header}</h4>
       <p style={{ color: fontColor }}>{text}</p>
       <div className="security-card-btn">
-        <Button Icon={buttonIcon} style={buttonStyle}>
+        <Button Icon={buttonIcon} style={buttonStyle} onClick={onClick} disabled={disabled}>
           {buttonText}
         </Button>
       </div>
