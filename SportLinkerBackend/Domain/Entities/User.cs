@@ -24,6 +24,7 @@ namespace Domain.Entities
         public ICollection<OfferRequest> OfferRequests { get; set; } = new List<OfferRequest>();
         public ICollection<ConversationParticipant> ConversationParticipants { get; set; } = new List<ConversationParticipant>();
         public ICollection<Message> Messages { get; set; } = new List<Message>();
+        public ICollection<NotificationUser> NotificationUsers = new List<NotificationUser>();
         public void ChangeEmail(string newEmail)
         {
             if (string.IsNullOrWhiteSpace(newEmail))
