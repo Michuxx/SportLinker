@@ -1,4 +1,5 @@
 ﻿using Application.Messages.IntegrationEvents;
+using Application.Notifications.IntegrationEvents;
 using Infrastructure.Messaging.Outbox;
 using Microsoft.Extensions.Options;
 using RabbitMQ.Client;
@@ -117,6 +118,19 @@ namespace Infrastructure.Messaging.RabbitMq
                     queue: _options.QueueName,
                     exchange: _options.ExchangeName,
                     routingKey: MessageSentIntegrationEvent.EventType,
+                    cancellationToken: cancellationToken);
+
+                await channel.QueueDeclareAsync(
+                    queue: _options.NotificationQueueName,
+                    durable: true,
+                    exclusive: false,
+                    autoDelete: false,
+                    cancellationToken: cancellationToken);
+
+                await channel.QueueBindAsync(
+                    queue: _options.NotificationQueueName,
+                    exchange: _options.ExchangeName,
+                    routingKey: UserNotificationCreated.EventType,
                     cancellationToken: cancellationToken);
 
                 return channel;

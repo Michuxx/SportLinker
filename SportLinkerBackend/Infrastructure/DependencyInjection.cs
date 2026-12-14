@@ -53,6 +53,8 @@ namespace Infrastructure
             services.AddScoped<IMessageRepository, MessageRepository>();
             services.AddScoped<INotificationRepository, NotificationRepository>();
             services.AddScoped<MessageSentDispatcher>();
+            services.AddScoped<UserNotificationCreatedDispatcher>();
+
             services.AddScoped<IUserLastSeenWriter, UserLastSeenWriter>();
 
             services.AddSingleton<IJwtProvider, JwtProvider>();
@@ -63,6 +65,7 @@ namespace Infrastructure
             services.Configure<RabbitMqOptions>(configuration.GetSection(RabbitMqOptions.SectionName));
             services.AddHostedService<OutboxProcessor>();
             services.AddHostedService<MessageSentConsumer>();
+            services.AddHostedService<UserNotificationCreatedConsumer>();
 
             return services;
         }

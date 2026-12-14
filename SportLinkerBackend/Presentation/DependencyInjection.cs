@@ -13,6 +13,7 @@ namespace Presentation
             services.AddSignalR();
             services.AddSingleton<IUserIdProvider, JwtUserIdProvider>();
             services.AddSingleton<IChatNotifier, SignalRChatNotifier>();
+            services.AddSingleton<INotificationNotifier, SignalRNotificationNotifier>();
             return services;
         }
     }
