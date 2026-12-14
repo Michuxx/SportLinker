@@ -12,12 +12,21 @@ namespace Application.Friends.SendFriendRequest
         private readonly IFriendshipRepository _friendshipRepository;
         private readonly IUnitOfWork _unitOfWork;
         private readonly ICurrentUser _currentUser;
+        private readonly INotificationRepository _notificationRepository;
+        private readonly IUserRepository _userRepository;
 
-        public SendFriendRequestCommandHandler(IFriendshipRepository friendshipRepository, IUnitOfWork unitOfWork, ICurrentUser currentUser)
+        public SendFriendRequestCommandHandler(
+            IFriendshipRepository friendshipRepository, 
+            IUnitOfWork unitOfWork, 
+            ICurrentUser currentUser, 
+            INotificationRepository notificationRepository,
+            IUserRepository userRepository)
         {
             _friendshipRepository = friendshipRepository;
             _unitOfWork = unitOfWork;
             _currentUser = currentUser;
+            _notificationRepository = notificationRepository;
+            _userRepository = userRepository;
         }
 
         public async Task<Result<int>> Handle(SendFriendRequestCommand request, CancellationToken cancellationToken)
@@ -44,9 +53,31 @@ namespace Application.Friends.SendFriendRequest
             var friendRequest = FriendRequest.Create(senderId, request.ReceiverId); 
 
             _friendshipRepository.AddFriendRequest(friendRequest);
+            await SendNotification(senderId, request.ReceiverId, cancellationToken);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
 
             return Result<int>.Success(friendRequest.Id);
+        }
+
+        private async Task<Result<bool>> SendNotification(int senderId, int receiverId, CancellationToken cancellationToken)
+        {
+            var senderName = await _userRepository.GetUserNameAsync(senderId, cancellationToken);
+            if (senderName is null)
+            {
+                return Result<bool>.Failure(UserErrors.UserNotFound);
+            }
+
+            var notification = Notification.CreateNotification(
+                $"Nowe zaproszenie do znajomych od: {senderName}.",
+                "/profile/friendInvitations");
+
+            notification.NotificationUsers.Add(new NotificationUser
+            {
+                UserId = receiverId
+            });
+
+            _notificationRepository.AddNotification(notification);
+            return Result<bool>.Success(true);
         }
     }
 }

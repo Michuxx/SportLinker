@@ -51,6 +51,7 @@ namespace Infrastructure
             services.AddScoped<IOfferRepository, OfferRepository>();
             services.AddScoped<IFriendshipRepository, FriendshipRepository>();
             services.AddScoped<IMessageRepository, MessageRepository>();
+            services.AddScoped<INotificationRepository, NotificationRepository>();
             services.AddScoped<MessageSentDispatcher>();
             services.AddScoped<IUserLastSeenWriter, UserLastSeenWriter>();
 

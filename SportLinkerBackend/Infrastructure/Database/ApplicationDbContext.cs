@@ -1,5 +1,6 @@
 ﻿using Application.Abstractions.Events;
 using Application.Messages.IntegrationEvents;
+using Application.Notifications.IntegrationEvents;
 using Domain.Abstractions;
 using Domain.Entities;
 using Infrastructure.Messaging.Outbox;
@@ -49,7 +50,13 @@ namespace Infrastructure.Database
                 .Select(entry => entry.Entity)
                 .ToArray();
 
-            if (newMessages.Length == 0)
+            var newNotificationUsers = ChangeTracker
+                .Entries<NotificationUser>()
+                .Where(entry => entry.State == EntityState.Added)
+                .Select(entry => entry.Entity)
+                .ToArray();
+
+            if (newMessages.Length == 0 && newNotificationUsers.Length == 0)
             {
                 return await base.SaveChangesAsync(cancellationToken);
             }
@@ -72,6 +79,20 @@ namespace Infrastructure.Database
                     type: MessageSentIntegrationEvent.EventType,
                     payload: JsonSerializer.Serialize(integrationEvent),
                     occurredAt: message.SendAt);
+
+                OutboxMessages.Add(outboxMessage);
+            }
+
+            foreach (var recipient in newNotificationUsers)
+            {
+                var integrationEvent = new UserNotificationCreated(
+                    NotificationUserId: recipient.Id,
+                    UserId: recipient.UserId);
+
+                var outboxMessage = OutboxMessage.Create(
+                    type: UserNotificationCreated.EventType,
+                    payload: JsonSerializer.Serialize(integrationEvent),
+                    occurredAt: DateTime.UtcNow);
 
                 OutboxMessages.Add(outboxMessage);
             }
